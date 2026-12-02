@@ -7,5 +7,5 @@ git:
 gui:
   language: zh-CN
   nerdFontsVersion: "3"
-# os:
-# shellFunctionsFile: C:\Users\pl816\.config\nushell\config.nu
+os:
+  editPreset: "nvim-remote"
