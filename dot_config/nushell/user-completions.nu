@@ -213,30 +213,6 @@ export extern sudo [
   --help (-h) # show help message | 显示帮助信息
   --version (-V) # show version information | 显示版本信息
 ]
-# nu-lint-ignore: unused_helper_functions
-def "nu-complete ya pkg" []: nothing -> record {
-  {
-    options: {completion_algorithm: fuzzy}
-    completions: (ya pkg list | lines | parse "\t{name} ({hash})" | get name)
-  }
-}
-# delete yazi package | 删除 yazi 包
-export extern "ya pkg delete" [
-  pkg: string@"nu-complete ya pkg" # package name to delete | 要删除的包名
-  --discard # Discard local changes made to packages while upgrading
-]
-# list yazi packages | 列出 yazi 包
-export extern "ya pkg list" [
-]
-# upgrade yazi package | 升级 yazi 包
-export extern "ya pkg upgrade" [
-  pkg?: string@"nu-complete ya pkg" # package name to upgrade | 要升级的包名
-  --discard # Discard local changes made to packages while upgrading
-]
-# add yazi package | 添加 yazi 包
-export extern "ya pkg add" [
-  pkg: string # package name to add | 要添加的包名
-]
 
 export extern gsudo [
   command?: string # command to run elevated; omit to elevate current shell | 要提升执行的命令，留空则提升当前 shell
@@ -297,3 +273,17 @@ def "nu-complete-ext exe" []: nothing -> record {
 
 # x64dbg completions | x64dbg 补全
 export extern x96dbg [file: path@"nu-complete-ext exe"]
+
+# nu-lint-ignore: unused_helper_functions
+def "nu-complete ya" [place: record<command: list<string>>]: nothing -> list<record<value: string, description: string>> {
+	^ya cmp powershell -- ...$place.command | lines | split column (char tab) value description
+}
+@complete 'nu-complete ya'
+export extern ya []
+
+# nu-lint-ignore: unused_helper_functions
+def "nu-complete yazi" [place: record<command: list<string>>]: nothing -> list<record<value: string, description: string>> {
+	^yazi --completion=powershell -- ...$place.command | lines | split column (char tab) value description
+}
+@complete 'nu-complete yazi'
+export extern yazi []
