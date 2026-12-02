@@ -199,7 +199,7 @@ export-env {
 			add-keybindings --name clear-scrollback control_shift char_l {send: ClearScrollBack}
 		)
 		(
-			add-keybindings --name yazi-menu control char_\ {send: executehostcommand, cmd: " y"}
+			add-keybindings --name yazi-menu control char_\ {send: executehostcommand, cmd: " yazi"}
 		)
 		(
 			add-keybindings --name help control char_h {
