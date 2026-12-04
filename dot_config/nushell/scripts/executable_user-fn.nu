@@ -1322,6 +1322,8 @@ export def clean []: nothing -> nothing {
 	  ++ (glob 'kache-rustc-*.args')
 	  ++ (glob 'my-http-server-test-public-*')
 	  ++ (glob 'trivy-*')
+      ++ (glob 'yazi-build-*-*')
+      ++ (glob carapace-selfupdate_*.zip)
 	  ++ (ls | where size == 0b | get name)
   )
 	| tee { print --stderr $"clean ($in | length) entry" }
