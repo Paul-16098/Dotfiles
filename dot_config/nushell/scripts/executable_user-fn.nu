@@ -1306,7 +1306,7 @@ export def clean []: nothing -> nothing {
 	uv cache prune
 
 	if $nu.os-info.name != windows {
-		error make 'only windows is support'
+		return
 	}
 
 	const TEMP_BASE = '~/AppData/Local/Temp'
