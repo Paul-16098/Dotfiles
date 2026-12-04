@@ -1312,7 +1312,7 @@ export def clean []: nothing -> nothing {
 	const TEMP_BASE = '~/AppData/Local/Temp'
 	cd $TEMP_BASE
 
-	(
+	let entrys = (
 	  (glob 'cargo-install*')
 	  ++ (glob '**/*.log')
 	  ++ (glob 'cargo-argfile.*')
@@ -1326,8 +1326,20 @@ export def clean []: nothing -> nothing {
       ++ (glob carapace-selfupdate_*.zip)
 	  ++ (ls | where size == 0b | get name)
   )
-	| tee { print --stderr $"clean ($in | length) entry" }
-	| par-each { try { rm --all --recursive --permanent $in } }
+	let total = $entrys | length
+	print --stderr $"clean ($total) entry ing"
+
+	$entrys | par-each {|file|
+      try { rm --all --recursive --permanent $file } catch {
+        get details
+        | match $in { 
+          _ if $in.code == nu::shell::io::already_in_use => { print $"(ansi green)already used(ansi reset): ($file)" }
+          _ if $in.code == nu::shell::io::permission_denied  => { print $"(ansi green)permission denied(ansi reset): ($file)" }
+
+          _ => { table --expand | print }
+        }
+      }
+    }
 
 	print --stderr done
 }
