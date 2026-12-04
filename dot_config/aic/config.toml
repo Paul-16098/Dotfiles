@@ -1,8 +1,8 @@
 backend = "ollama"
-model = "hf.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced:Q4_K_M"
+model = "Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M:latest"
 confirm_before_commit = true
 review_batch_plan = true
 
 [[providers]]
 backend = "ollama"
-model = "hf.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced:Q4_K_M"
+model = "Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M:latest"
