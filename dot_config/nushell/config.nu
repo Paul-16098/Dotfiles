@@ -107,7 +107,7 @@ $env.NU_LIB_DIRS = $env.NU_LIB_DIRS ++ [
 # jev
 $env.config.plugins.jev = {
 	base_url: "http://localhost:11434"
-	model: "clef-flash:latest"
+	model: Clef-Flash-GGUF-Q4_K_M
 	jobs: 1
 	timeout_ms: 3600000
 }
