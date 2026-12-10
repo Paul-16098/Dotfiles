@@ -157,3 +157,7 @@ require('fchar'):setup {
 require('preview-git'):setup()
 --- preview-font
 require('preview-font'):setup {}
+
+require("zoxide"):setup {
+	update_db = true,
+}
