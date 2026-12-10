@@ -1244,23 +1244,58 @@ export def google-translate [
   tl: string # Target language code.
   sl: string = "auto" # Source language code (use auto for auto-detection).
   --full # return full api resp
+  --retry: int = 3 # retry on error
+  --retry-delay: duration # retry delay on error
+  --use-curl # use curl instead of http command, default is false
 ]: [
   string -> string
   string -> any
 ] {
 	let q = $in
 
-	let resp = http $"https://translate.googleapis.com/translate_a/single?(
-	{
-	  client: gtx
-	  dt: t
-	  dj: "1"
-	  source: input
-	  sl: $sl
-	  tl: $tl
-	  q: $q
-	} | url build-query
-  )"
+	let url = ({
+		  scheme: https
+		  host: translate.googleapis.com 
+		  path: translate_a/single 
+		  params: {
+			client: gtx
+			dt: t
+			dj: "1"
+			source: input
+			sl: $sl
+			tl: $tl
+			q: $q
+		  }
+		}|url join)
+
+	let resp = if $use_curl {
+		curl $url --retry $retry ...(
+			if ($retry_delay | is-not-empty) {
+				[
+					'--retry-delay'
+					(
+						$retry_delay
+						| format duration sec
+						| str replace --regex ' sec$' ''
+					)
+				]
+			}
+		) | from json
+	} else {
+		let retry_delay = if ($retry_delay | is-not-empty) { $retry_delay } else { 10sec }
+		try { http $url } catch {
+			if not $retry == 0 {
+				print --stderr $"google-translate failed, wait ($retry_delay) and retrying... ($retry) retries left"
+				if ($env.attemap? | is-empty) { $env.attemap = 0 }
+				$env.attemap += 1
+				sleep $retry_delay
+				return (
+				$q
+				| google-translate --full=$full --retry=($retry - 1) --retry-delay=($retry_delay * 2) $tl $sl
+			)
+			}
+		}
+	}
 
 	if $full {
 		$resp
