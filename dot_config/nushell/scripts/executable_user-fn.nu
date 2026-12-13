@@ -1325,19 +1325,19 @@ export def clean []: nothing -> nothing {
   ) | uniq
 
 	let total = $entrys | length
-	print --stderr $"clean ($total) entry ing"
+	print --stderr $"clean ($total) entry..."
 
 	$entrys | par-each {|file|
-      try { rm --all --recursive --permanent $file } catch {
+      try { rm --all --recursive --permanent $file;true } catch {
         get details
         | match $in { 
           _ if $in.code == nu::shell::io::already_in_use => { print $"(ansi green)already used(ansi reset): ($file)" }
           _ if $in.code == nu::shell::io::permission_denied  => { print $"(ansi green)permission denied(ansi reset): ($file)" }
 
           _ => { table --expand | print }
-        }
+        };false
       }
-    }
+    } | uniq --count | transpose -dr | default 0 true | default 0 false | print $"(ansi green)($in.true) time ok(ansi reset) and (ansi red)($in.false) time fail(ansi reset)"
 
 	print --stderr done
 }
