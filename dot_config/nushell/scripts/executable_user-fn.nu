@@ -1360,7 +1360,8 @@ export def clean []: nothing -> nothing {
       ++ (glob 'yazi-build-*-*')
       ++ (glob carapace-selfupdate_*.zip)
 	  ++ (ls | where size == 0b | get name)
-  )
+  ) | uniq
+
 	let total = $entrys | length
 	print --stderr $"clean ($total) entry ing"
 
