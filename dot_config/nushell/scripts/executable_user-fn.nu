@@ -421,7 +421,7 @@ export def --wrapped "git pull" [
   --no-hooks # if set, skip running pre-pull and post-pull hooks
   ...rest: string
 ]: nothing -> nothing {
-	def --wrapped pull_wrapped [...rest: string]: nothing -> nothing {
+	def --wrapped pull-wrapped [...rest: string]: nothing -> nothing {
 		if ("./.git/hooks/pre-pull" | path exists) and not $no_hooks {
 			try {
 				nu ./.git/hooks/pre-pull
@@ -454,7 +454,7 @@ export def --wrapped "git pull" [
 	| any {|el| $remote_url ends-with $el }
   ) {
 		print --stderr $"Repository '(ansi green_bold)($remote_url)(ansi reset)' is configured to skip the interactive pull wrapper. Running git pull with provided arguments..."
-		pull_wrapped ...$rest
+		pull-wrapped ...$rest
 		return
 	}
 
@@ -569,17 +569,17 @@ If you wish to set tracking information for this branch you can do so with:
 	| all {|el| ($env.NO_TUI_GIT_PULL.FULL_COMMIT_SUBJECT | any {|sub| $el == $sub }) or ($env.NO_TUI_GIT_PULL.COMMIT_SUBJECT | any {|sub| $el =~ $sub }) }
   ) {
 		print --stderr $"(ansi grey)The pull includes commits with subjects configured to skip the interactive pull wrapper.\nRunning git pull with provided arguments...(ansi reset)"
-		pull_wrapped ...$rest
+		pull-wrapped ...$rest
 		return
 	}
 	if $no_pause {
 		print --stderr $"(ansi grey)Running git pull with provided arguments without pause as --no-pause is set...(ansi reset)"
-		pull_wrapped ...$rest
+		pull-wrapped ...$rest
 		return
 	}
 	if not $nu.is-interactive {
 		print --stderr $"(ansi grey)Not running in interactive mode, skipping interactive pull wrapper.\nRunning git pull with provided arguments...(ansi reset)"
-		pull_wrapped ...$rest
+		pull-wrapped ...$rest
 		return
 	}
 
@@ -590,7 +590,7 @@ If you wish to set tracking information for this branch you can do so with:
 		match (input listen --types [key]) {
 			{type: "key", key_type: "char", code: "p"} => {
 				print --stderr "Pulling latest changes..."
-				pull_wrapped --quiet ...$rest
+				pull-wrapped --quiet ...$rest
 				print --stderr "Pull completed."
 				break
 			}
