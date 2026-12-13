@@ -119,6 +119,12 @@ desc = "Check Hash"
 run = 'nu --config ~\\.config\\nushell\\config.nu --env-config ~\\.config\\nushell\\env.nu --commands "ezcheck check --check-file %s;pause"'
 block = true
 
+[[opener.check-permissions]]
+desc = "Check Permissions"
+for = "windows"
+run = 'nu --config ~\\.config\\nushell\\config.nu --env-config ~\\.config\\nushell\\env.nu --commands "icacls %s;pause"'
+block = true
+
 [[opener.bulk-rename]]
 run = "%EDITOR% %s"
 block = true
@@ -294,6 +300,7 @@ url = "*"
 use = [
   "open",
   "edit",
+  "check-permissions",
   "reveal",
 ]
 
@@ -302,6 +309,7 @@ mime = "folder/*"
 use = [
   "edit",
   "add-to-path",
+  "check-permissions",
   "reveal",
 ]
 
