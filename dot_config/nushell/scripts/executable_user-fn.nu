@@ -462,12 +462,28 @@ export def --wrapped "git pull" [
 	let fetch_out = git fetch | complete
 	log debug $"git fetch output: ($fetch_out)"
 	if $fetch_out.exit_code != 0 {
-		error make --unspanned {
+		error make {
 			msg: "git pull: Failed to fetch remote refs before pull"
 			labels: [
 				{
-					text: ($fetch_out | to json)
+					text: "from this"
 					span: (metadata $fetch_out).span
+				}
+			]
+			inner: [
+				{
+					msg: out
+					src: {
+						name: 'git fetch'
+						text: ($fetch_out | to json)
+					}
+					label: {
+						text: this
+						span: {
+							start: 0
+							end: ($fetch_out | to json | str length)
+						}
+					}
 				}
 			]
 		}
@@ -494,12 +510,28 @@ If you wish to set tracking information for this branch you can do so with:
 	let current_branch = if $current_branch_info.exit_code == 0 {
 		$current_branch_info.stdout | str trim
 	} else {
-		error make --unspanned {
+		error make {
 			msg: "Failed to get current branch name."
 			labels: [
 				{
 					text: ($current_branch_info | to json)
 					span: (metadata $current_branch_info).span
+				}
+			]
+			inner: [
+				{
+					msg: out
+					src: {
+						name: 'git branch --show-current'
+						text: ($current_branch_info | to json)
+					}
+					label: {
+						text: this
+						span: {
+							start: 0
+							end: ($current_branch_info | to json | str length)
+						}
+					}
 				}
 			]
 		}
@@ -511,7 +543,7 @@ If you wish to set tracking information for this branch you can do so with:
 	let upstream_ref = if $upstream_info.exit_code == 0 {
 		$upstream_info.stdout | str trim
 	} else {
-		error make --unspanned {
+		error make {
 			msg: "No upstream tracking information found."
 			labels: [
 				{
@@ -524,6 +556,22 @@ If you wish to set tracking information for this branch you can do so with:
 				}
 			]
 		}
+		inner: [
+			{
+				msg: out
+				src: {
+					name: 'git rev-parse --abbrev-ref --symbolic-full-name "@{upstream}"'
+					text: ($upstream_info | to json)
+				}
+				label: {
+					text: this
+					span: {
+						start: 0
+						end: ($upstream_info | to json | str length)
+					}
+				}
+			}
+		]
 	}
 
 	let old_commit = $head_info.stdout | str trim
@@ -1161,7 +1209,7 @@ export def "ast remove-flag" [
 	}
 
 	if $remove_external_smart {
-		$allow ++= ["shape_externalarg"]
+		$allow ++= [shape_externalarg]
 	}
 
 	let ast = ast $command --flatten
