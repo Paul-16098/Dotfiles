@@ -542,12 +542,18 @@ If you wish to set tracking information for this branch you can do so with:
 	# Prefer explicit upstream; no fall back.
 	let upstream_ref = if $upstream_info.exit_code == 0 {
 		$upstream_info.stdout | str trim
+	} else if $upstream_info.stderr == "fatal: HEAD does not point to a branch\n" {
+		# nu-lint-ignore: add_label_to_error
+		error make --unspanned {
+			code: 'git::rev-parse::HEAD-not-in-branch'
+			msg: "fatal: HEAD does not point to a branch"
+		}
 	} else {
 		error make {
 			msg: "No upstream tracking information found."
 			labels: [
 				{
-					text: $"Current branch is '(ansi green_bold)($current_branch)(ansi reset)'"
+					text: $"Current branch is '($current_branch)'"
 					span: (metadata $current_branch_info).span
 				}
 				{
