@@ -66,6 +66,11 @@ run = "linemode owner"
 desc = "Linemode: 所有者"
 
 [[mgr.keymap]]
+on = ["m", "a"]
+run = "linemode added"
+desc = "Linemode: 添加日期"
+
+[[mgr.keymap]]
 on = ["m", "n"]
 run = "linemode none"
 desc = "Linemode: 無"
@@ -101,14 +106,24 @@ run = "sort extension --reverse=yes"
 desc = "按擴展名排序(反向)"
 
 [[mgr.keymap]]
-on = [",", "a"]
-run = "sort alphabetical --reverse=no"
+on = [",", "l"]
+run = "sort lexical --reverse=no"
 desc = "按字母順序排序"
 
 [[mgr.keymap]]
-on = [",", "A"]
-run = "sort alphabetical --reverse=yes"
+on = [",", "L"]
+run = "sort lexical --reverse=yes"
 desc = "按字母順序排序(反向)"
+
+[[mgr.keymap]]
+on = [",", "a"]
+run = ["sort added --reverse=no", "linemode added"]
+desc = "按添加時間排序"
+
+[[mgr.keymap]]
+on = [",", "A"]
+run = ["sort added --reverse=yes", "linemode added"]
+desc = "按添加時間排序(反向)"
 
 [[mgr.keymap]]
 on = [",", "n"]
