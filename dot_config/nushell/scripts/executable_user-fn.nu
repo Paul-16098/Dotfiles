@@ -1395,3 +1395,26 @@ export def clean []: nothing -> nothing {
 
 	print --stderr done
 }
+module help-comple {
+	def "complete help-comple" [token: record]: nothing -> record {
+		$token.text | commandline complete --type command
+	}
+
+	# overlay built-in help command to improve the help output, use tldr for extern command
+	# nu-lint-ignore: missing_output_type
+	@complete "complete help-comple"
+	export def help [...rest: string]: nothing -> any {
+		def help-extern [$command: string]: nothing -> string { return (tldr ($command | ast remove-flag --remove-external-smart)) }
+
+		let command = $rest | str join " "
+		if $command starts-with % { return (%help ...$rest) }
+		if $command starts-with ^ { return (help-extern $command) }
+
+		try {
+			return (%help ...$rest)
+		} catch {
+			return (help-extern $command)
+		}
+	}
+}
+export use help-comple help
