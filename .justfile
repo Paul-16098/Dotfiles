@@ -17,3 +17,5 @@ push:
 	git push
 yazi-config-update:
 	run .script/yazi-config-update.nu
+update-starship:
+	run .script/update-starship.nu
