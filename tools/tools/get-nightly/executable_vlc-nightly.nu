@@ -7,7 +7,7 @@ const ARTIFACTS_BASE_URL = "https://artifacts.videolan.org/vlc/nightly-win64-llv
 export def download-nightly [to: path, --force(-f)]: nothing -> int {
 	log info $"Downloading VLC nightly build to ($to)..."
 
-	let nig_path = http get $ARTIFACTS_BASE_URL | lines | parse r#'<td><a href="{url}">{date}/</a></td>'# | into datetime date --format '%Y%m%d-%H%M' | sort-by date | last | get url
+	let nig_path = http get $ARTIFACTS_BASE_URL | lines | parse r#'<td><a href="{url}">{date}/</a></td>'# | into datetime date --format %Y%m%d-%H%M | sort-by date | last | get url
 
 	log info $"Resolved nightly path: ($nig_path)"
 
@@ -38,7 +38,7 @@ export def download-nightly [to: path, --force(-f)]: nothing -> int {
 	let nig_url = $ARTIFACTS_BASE_URL + $nig_path
 	log info $"Resolved nightly URL: ($nig_url)"
 
-	let ext = if $nu.os-info.name == "windows" { ".exe" }
+	let ext = if $nu.os-info.name == windows { ".exe" } else { "" }
 
 	let nig_exe_path = http get $nig_url | lines | parse $'<td><a href="{url}">{name}($ext)</a></td>' | get 0
 	log info $"Resolved nightly executable: ($nig_exe_path | get name)"
@@ -69,7 +69,8 @@ export def download-nightly [to: path, --force(-f)]: nothing -> int {
 
 # Downloads the latest Nu binary for the current platform and installs it
 export def main [--to: string, --force(-f)]: nothing -> nothing {
-	let tmp_path = $to | default (mktemp --dry --suffix .exe)
+	cd ($SELF | path dirname)
+	let tmp_path = $to | default (mktemp --dry --suffix .exe) # nu-lint-ignore: check_typed_flag_before_use
 	if (download-nightly $tmp_path --force=$force) == 0 {
 		^$tmp_path
 	}
