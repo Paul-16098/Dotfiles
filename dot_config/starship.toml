@@ -9,12 +9,16 @@ symbol = " "
 [azure]
 symbol = " "
 
+[scaleway]
+symbol = " "
+
 [battery]
 full_symbol = "󰁹 "
 charging_symbol = "󰂄 "
 discharging_symbol = "󰂃 "
 unknown_symbol = "󰂑 "
 empty_symbol = "󰂎 "
+paused_symbol = "󱞜 "
 disabled = false
 
 [[battery.display]]
@@ -129,6 +133,9 @@ ssh_symbol = " "
 [java]
 symbol = " "
 
+[jj_bookmark]
+symbol = " "
+
 [julia]
 symbol = " "
 
@@ -191,6 +198,7 @@ Android = " "
 AOSC = " "
 Arch = " "
 Artix = " "
+Bazzite = " "
 Bluefin = " "
 CachyOS = " "
 CentOS = " "
@@ -204,10 +212,12 @@ FreeBSD = " "
 Garuda = " "
 Gentoo = " "
 HardenedBSD = "󰞌 "
+Hurd = " "
 Illumos = " "
 InstantOS = " "
 Ios = "󰀷 "
 Kali = " "
+KDENeon = " "
 Linux = " "
 Mabox = " "
 Macos = " "
