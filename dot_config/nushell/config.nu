@@ -4,6 +4,7 @@ $env.config.buffer_editor = [
 	"{file}:{line}:{col}"
 ]
 $env.config.use_kitty_protocol = true
+$env.config.auto_pairs.enable = true
 $env.config.table.missing_value_symbol = "∅"
 $env.config.max_last_result_size = 1mb
 $env.config.display_errors.exit_code = true
