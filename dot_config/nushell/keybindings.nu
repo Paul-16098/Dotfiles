@@ -177,12 +177,6 @@ export-env {
 		(add-keybindings CONTROL Down {edit: MoveLineDown})
 		(add-keybindings control_shift char_z {edit: Redo})
 		(
-			add-keybindings --name reload-config none f5 {
-				send: executehostcommand
-				cmd: (reload-config)
-			}
-		)
-		(
 			add-keybindings --name search-atuin-history control char_/ {
 				send: executehostcommand
 				cmd: $" alternative-buffer {|| (_atuin_search_cmd)}"
