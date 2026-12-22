@@ -8,4 +8,4 @@ gui:
   language: zh-CN
   nerdFontsVersion: "3"
 os:
-  editPreset: nvim
+  editPreset: nvim-remote
