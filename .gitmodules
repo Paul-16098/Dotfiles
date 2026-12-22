@@ -1,0 +1,4 @@
+[submodule ".script/lsColorsToToml"]
+	path = .script/lsColorsToToml
+	url = https://github.com/Mellbourn/lsColorsToToml/
+	branch = main

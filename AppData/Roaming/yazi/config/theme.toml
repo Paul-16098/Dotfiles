@@ -1,5 +1,1967 @@
-#:schema https://yazi-rs.github.io/schemas/theme.json
-
 [flavor]
-light = "catppuccin-macchiato"
-dark = "catppuccin-macchiato"
+light = "catppuccin-mocha"
+dark = "catppuccin-mocha"
+
+[[filetype.rules]]
+url = "*"
+is = "block"
+fg = "#74c7ec"
+bg = "#313244"
+
+[[filetype.rules]]
+url = "*"
+is = "char"
+fg = "#f5c2e7"
+bg = "#313244"
+
+[[filetype.rules]]
+url = "*/"
+fg = "#89b4fa"
+
+[[filetype.rules]]
+url = "*"
+is = "exec"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*"
+is = "link"
+fg = "#f5c2e7"
+
+[[filetype.rules]]
+url = "*"
+is = "orphan"
+fg = "#11111b"
+bg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*"
+is = "fifo"
+fg = "#11111b"
+bg = "#89b4fa"
+
+[[filetype.rules]]
+url = "*"
+is = "sock"
+fg = "#11111b"
+bg = "#f5c2e7"
+
+[[filetype.rules]]
+url = "*"
+is = "sticky"
+
+[[filetype.rules]]
+url = "*.1"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.a"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.c"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.d"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.h"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.m"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.o"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.p"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.r"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.t"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.v"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.z"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.7z"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.ai"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.as"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.bc"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.bz"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.cc"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cr"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cs"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.db"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.di"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.el"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ex"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.fs"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.go"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.gv"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.gz"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.ha"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.hh"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.hi"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.hs"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.jl"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.js"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ko"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.kt"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.la"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.ll"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.lo"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.ma"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mb"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.md"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.mk"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.ml"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.mn"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.nb"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.nu"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.pl"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.pm"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.pp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ps"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.py"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.rb"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.rm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.rs"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.sh"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.so"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.td"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ts"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ui"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.vb"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.wv"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.xz"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*FAQ"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.3ds"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.3fr"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.3mf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.adb"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ads"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.aif"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.amf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.ape"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.apk"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.ari"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.arj"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.arw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.asa"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.asm"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.aux"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.avi"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.awk"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.bag"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.bak"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.bat"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.bay"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.bbl"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.bcf"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.bib"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.bin"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.blg"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.bmp"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.bsh"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.bst"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.bz2"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.c++"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cap"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.cfg"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.cgi"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.clj"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.com"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.cpp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cr2"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.cr3"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.crw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.css"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.csv"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.csx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cxx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.dae"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.dcr"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.dcs"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.deb"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.def"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.dll"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.dmg"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.dng"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.doc"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.dot"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.dox"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.dpr"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.drf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.dxf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.eip"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.elc"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.elm"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.epp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.eps"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.erf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.erl"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.exe"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.exr"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.exs"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.fbx"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.fff"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.fls"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.flv"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.fnt"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.fon"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.fsi"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.fsx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.gif"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.git"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.gpr"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.gvy"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.h++"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.hda"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.hip"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.hpp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.htc"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.htm"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.hxx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ico"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.ics"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.idx"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.igs"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.iiq"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.ilg"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.img"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.inc"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ind"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.ini"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.inl"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ino"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ipp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.iso"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.jar"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.jpg"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.jsx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.jxl"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.k25"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.kdc"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.kex"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.kra"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.kts"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.log"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.ltx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.lua"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.m3u"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.m4a"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.m4v"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mdc"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mef"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mid"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mir"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.mkv"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mli"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.mos"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mov"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mp3"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mp4"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mpg"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.mrw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.msi"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.mtl"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.nef"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.nim"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.nix"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.nrw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.obj"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.obm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.odp"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.ods"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.odt"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.ogg"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.ogv"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.orf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.org"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.otf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.otl"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.out"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.pas"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.pbm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pcx"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pdf"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.pef"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pgm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.php"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.pid"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.pkg"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.png"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pod"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ppm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pps"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.ppt"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.pro"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.ps1"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.psd"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.ptx"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pxn"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.pyc"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.pyd"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.pyo"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.qoi"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.r3d"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.raf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.rar"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.raw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.rpm"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.rst"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.rtf"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.rw2"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.rwl"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.rwz"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.sbt"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.sql"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.sr2"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.srf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.srw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.stl"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.stp"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.sty"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.svg"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.swf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.swp"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.sxi"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.sxw"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.tar"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.tbz"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.tcl"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.tex"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.tga"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.tgz"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.tif"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.tml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.tmp"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.toc"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.tsx"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ttf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.txt"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.typ"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.usd"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.vcd"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.vim"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.vob"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.vsh"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.wav"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.wma"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.wmv"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.wrl"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.x3d"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.x3f"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.xlr"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.xls"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.xml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.xmp"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.xpm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.xvf"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.yml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.zig"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.zip"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.zsh"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.zst"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*TODO"
+bold = true
+
+[[filetype.rules]]
+url = "*hgrc"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.avif"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.bash"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.braw"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.conf"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.dart"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.data"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.diff"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.docx"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.epub"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.fish"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.flac"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.h264"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.hack"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.heif"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.hgrc"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.html"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.iges"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.info"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.java"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.jpeg"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.json"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.less"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.lisp"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.lock"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.make"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.mojo"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.mpeg"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.nims"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.opus"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.orig"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.pptx"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.prql"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.psd1"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.psm1"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.purs"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.raku"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.rlib"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.sass"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.scad"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.scss"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.step"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.tbz2"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.tiff"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.toml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.usda"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.usdc"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.usdz"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.webm"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.webp"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.woff"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.xbps"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.xlsx"
+fg = "#f38ba8"
+
+[[filetype.rules]]
+url = "*.yaml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*stdin"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*v.mod"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.blend"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.cabal"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.cache"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.class"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.cmake"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.ctags"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.dylib"
+fg = "#f38ba8"
+bold = true
+
+[[filetype.rules]]
+url = "*.dyn_o"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.gcode"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ipynb"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.mdown"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.patch"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.rmeta"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.scala"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.shtml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.swift"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.toast"
+fg = "#74c7ec"
+underline = true
+
+[[filetype.rules]]
+url = "*.woff2"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.xhtml"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*Icon\r"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*LEGACY"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*NOTICE"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*README"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*go.mod"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*go.sum"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*passwd"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*shadow"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*stderr"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*stdout"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.bashrc"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.config"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.dyn_hi"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.flake8"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.gradle"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.groovy"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.ignore"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.matlab"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.nimble"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*COPYING"
+fg = "#9399b2"
+
+[[filetype.rules]]
+url = "*INSTALL"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*LICENCE"
+fg = "#9399b2"
+
+[[filetype.rules]]
+url = "*LICENSE"
+fg = "#9399b2"
+
+[[filetype.rules]]
+url = "*TODO.md"
+bold = true
+
+[[filetype.rules]]
+url = "*VERSION"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.alembic"
+fg = "#f2cdcd"
+
+[[filetype.rules]]
+url = "*.desktop"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.gemspec"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.mailmap"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*Doxyfile"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*Makefile"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*TODO.txt"
+bold = true
+
+[[filetype.rules]]
+url = "*setup.py"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.DS_Store"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.cmake.in"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.fdignore"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.kdevelop"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.markdown"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.rgignore"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.tfignore"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*CHANGELOG"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*COPYRIGHT"
+fg = "#9399b2"
+
+[[filetype.rules]]
+url = "*README.md"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*bun.lockb"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*configure"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.gitconfig"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.gitignore"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.localized"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.scons_opt"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.timestamp"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*CODEOWNERS"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*Dockerfile"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*INSTALL.md"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*README.txt"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*SConscript"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*SConstruct"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.cirrus.yml"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.gitmodules"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.synctex.gz"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.travis.yml"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*INSTALL.txt"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*LICENSE-MIT"
+fg = "#9399b2"
+
+[[filetype.rules]]
+url = "*MANIFEST.in"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*Makefile.am"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*Makefile.in"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.applescript"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.fdb_latexmk"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*.webmanifest"
+fg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*CHANGELOG.md"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*CONTRIBUTING"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*CONTRIBUTORS"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*appveyor.yml"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*configure.ac"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.bash_profile"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*.clang-format"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.editorconfig"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*CHANGELOG.txt"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.gitattributes"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*.gitlab-ci.yml"
+fg = "#a6e3a1"
+
+[[filetype.rules]]
+url = "*CMakeCache.txt"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*CMakeLists.txt"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*LICENSE-APACHE"
+fg = "#9399b2"
+
+[[filetype.rules]]
+url = "*pyproject.toml"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*CODE_OF_CONDUCT"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*CONTRIBUTING.md"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*CONTRIBUTORS.md"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.sconsign.dblite"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*CONTRIBUTING.txt"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*CONTRIBUTORS.txt"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*requirements.txt"
+fg = "#94e2d5"
+
+[[filetype.rules]]
+url = "*package-lock.json"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*CODE_OF_CONDUCT.md"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*.CFUserTextEncoding"
+fg = "#585b70"
+
+[[filetype.rules]]
+url = "*CODE_OF_CONDUCT.txt"
+fg = "#1e1e2e"
+bg = "#f9e2af"
+
+[[filetype.rules]]
+url = "*azure-pipelines.yml"
+fg = "#a6e3a1"

@@ -19,7 +19,7 @@ require('overseer').register_template({
 				delay = 500,
 				interrupt = true,
 				mode = "autocmd",
-				paths = { "./AppData/Roaming/yazi/config/yazi.raw.toml" }
+				paths = { "./AppData/Roaming/yazi/config/yazi.raw.toml", "./AppData/Roaming/yazi/config/theme.raw.toml" }
 			} },
 			cwd = ".",
 			metadata = {},
