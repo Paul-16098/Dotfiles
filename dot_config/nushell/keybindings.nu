@@ -59,19 +59,19 @@ export def default-keybindings-to-config [wh_condition: closure]: nothing -> tab
 	keybindings default
 	| where $wh_condition
 	| update modifier {
-    parse "KeyModifiers({modifier})" | get 0.modifier | if $in == "0x0" { "none" } else { $in }
-    | if ($in | str contains "|") {
-      $in | str replace " | " _
-    } else {
-      $in
-    }
+	parse "KeyModifiers({modifier})" | get 0.modifier | if $in == "0x0" { "none" } else { $in }
+	| if ($in | str contains "|") {
+	  $in | str replace " | " _
+	} else {
+	  $in
+	}
   }
 	| update code {
-    if ($in | str contains "Char(") {
-      "char_" + ($in | parse "Char('{keycode}')" | get 0.keycode)
-    } else {
-      $in
-    }
+	if ($in | str contains "Char(") {
+	  "char_" + ($in | parse "Char('{keycode}')" | get 0.keycode)
+	} else {
+	  $in
+	}
   }
 }
 
@@ -83,52 +83,41 @@ export-env {
 	$env.config.keybindings = [
 		## none
 		(
-      add-keybindings none tab {
-        until: [
-          {send: menu name: completion_menu}
-          {send: menunext}
-          {edit: complete}
-        ]
-      }
-    )
+	  add-keybindings none tab {
+		until: [
+		  {send: menu name: completion_menu}
+		  {send: menunext}
+		  {edit: complete}
+		]
+	  }
+	)
 		(add-keybindings none Backspace {edit: Backspace})
 		(add-keybindings none Delete {edit: Delete})
 		(
-      add-keybindings none Down {
-        until: [
-          {send: MenuDown}
-          {send: executehostcommand cmd: " commandline edit --replace ''"}
-        ]
-      }
-    )
+	  add-keybindings none Down {
+		until: [
+		  {send: MenuDown}
+		  {send: executehostcommand cmd: " commandline edit --replace ''"}
+		]
+	  }
+	)
 		(
-      add-keybindings none Up {
-        until: [
-          {send: MenuUp}
-          {
-            send: executehostcommand
-            cmd: $" alternative-buffer {|| (_atuin_search_cmd '--shell-up-key-binding')}"
-          }
-        ]
-      }
-    )
+	  add-keybindings none Left {
+		until: [
+		  {send: MenuLeft}
+		  {send: Left}
+		]
+	  }
+	)
 		(
-      add-keybindings none Left {
-        until: [
-          {send: MenuLeft}
-          {send: Left}
-        ]
-      }
-    )
-		(
-      add-keybindings none Right {
-        until: [
-          {send: HistoryHintComplete}
-          {send: MenuRight}
-          {send: Right}
-        ]
-      }
-    )
+	  add-keybindings none Right {
+		until: [
+		  {send: HistoryHintComplete}
+		  {send: MenuRight}
+		  {send: Right}
+		]
+	  }
+	)
 		(add-keybindings none Enter {send: Enter})
 		(add-keybindings none Esc {send: Esc})
 		(add-keybindings none Home {edit: MoveToLineStart})
@@ -139,13 +128,13 @@ export-env {
 		(add-keybindings CONTROL Delete {edit: DeleteWord})
 		(add-keybindings CONTROL Left {edit: MoveWordLeft})
 		(
-      add-keybindings CONTROL Right {
-        until: [
-          {send: HistoryHintWordComplete}
-          {edit: MoveWordRight}
-        ]
-      }
-    )
+	  add-keybindings CONTROL Right {
+		until: [
+		  {send: HistoryHintWordComplete}
+		  {edit: MoveWordRight}
+		]
+	  }
+	)
 		(add-keybindings CONTROL char_z {edit: Undo})
 		(add-keybindings CONTROL char_o {send: OpenEditor})
 		## SHIFT_CONTROL
@@ -163,25 +152,18 @@ export-env {
 		(add-keybindings SHIFT Down {edit: MoveLineDown, select: true})
 		# add custom keybindings
 		(add-keybindings CONTROL char_a {edit: SelectAll})
-		(
-      add-keybindings CONTROL char_c {
-        until: [
-          {edit: CopySelectionSystem}
-          {send: CtrlC}
-        ]
-      }
-    )
+		(add-keybindings CONTROL char_c {
+		until: [
+		  {edit: CopySelectionSystem}
+		  {send: CtrlC}
+		]
+	  }
+	)
 		(add-keybindings CONTROL char_v {edit: PasteSystem})
 		(add-keybindings CONTROL char_x {edit: CutSelectionSystem})
 		(add-keybindings CONTROL Up {edit: MoveLineUp})
 		(add-keybindings CONTROL Down {edit: MoveLineDown})
 		(add-keybindings control_shift char_z {edit: Redo})
-		(
-			add-keybindings --name search-atuin-history control char_/ {
-				send: executehostcommand
-				cmd: $" alternative-buffer {|| (_atuin_search_cmd)}"
-			}
-		)
 
 		# why custom?
 		# default ctrl+d is send CtrlD event, if commandline not null, it will del cursor word, but I want it always send "exit 0" command to host
@@ -197,9 +179,9 @@ export-env {
 		)
 		(
 			add-keybindings --name help control char_h {
-        send: executehostcommand
-        cmd: " print '';try {help $'(commandline | str substring 0..((commandline get-cursor) - 1)|ast get-last-command|ast remove-flag --remove-external-smart)'}"
-      }
-    )
+		send: executehostcommand
+		cmd: " print '';try {help $'(commandline | str substring 0..((commandline get-cursor) - 1)|ast get-last-command|ast remove-flag --remove-external-smart)'}"
+	  }
+	)
 	]
 }

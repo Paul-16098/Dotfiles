@@ -77,8 +77,6 @@ $env.TRANSIENT_PROMPT_COMMAND = { starship prompt --profile transient_prompt }
 
 # $env.TRANSIENT_PROMPT_COMMAND_RIGHT = ""
 
-source "~/.local/share/atuin/init.nu" # nu-lint-ignore: source_to_use
-
 
 # user functions
 overlay use ('./scripts' | path join user-fn.nu)
@@ -90,6 +88,7 @@ overlay use ('.' | path join command_not_found_hook.nu)
 
 # keybindings
 overlay use ('.' | path join keybindings.nu)
+source "~/.local/share/atuin/init.nu" # nu-lint-ignore: source_to_use
 
 # completions
 overlay use ('.' | path join user-completions.nu)

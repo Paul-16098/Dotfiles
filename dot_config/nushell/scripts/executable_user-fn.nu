@@ -168,8 +168,7 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 	[
 	  atuin
 	  {
-	    $env.ATUIN_NOBIND = "true"
-	    atuin init --disable-up-arrow --disable-ctrl-r nu | save --force ("~/.local/share/atuin/init.nu" | path expand) # nu-lint-ignore: catch_builtin_error_try
+	    atuin init --disable-ctrl-r --disable-ai nu | save --force ("~/.local/share/atuin/init.nu" | path expand) # nu-lint-ignore: catch_builtin_error_try
 	  }
 	]
 	[
