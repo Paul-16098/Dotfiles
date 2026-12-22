@@ -5,10 +5,10 @@ $env.config.buffer_editor = [
 ]
 $env.config.use_kitty_protocol = true
 $env.config.auto_pairs.enable = true
+$env.config.completions.background = false
 $env.config.table.missing_value_symbol = "∅"
 $env.config.max_last_result_size = 1mb
 $env.config.display_errors.exit_code = true
-# $env.config.use_kitty_protocol = true
 $env.config.history.path = null
 $env.config.history.file_format = "sqlite"
 $env.config.history.sync_on_enter = false
