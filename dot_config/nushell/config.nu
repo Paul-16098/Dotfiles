@@ -70,7 +70,7 @@ $env.config.abbreviations = {
 }
 $env.config.menus = $env.config.menus | where name == completion_menu
 
-$env.LS_COLORS = (vivid generate molokai)
+$env.LS_COLORS = (vivid generate catppuccin-macchiato)
 $env.VIRTUAL_ENV_DISABLE_PROMPT = true
 
 $env.TRANSIENT_PROMPT_COMMAND = { starship prompt --profile transient_prompt }
