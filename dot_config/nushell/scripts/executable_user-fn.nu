@@ -1340,17 +1340,6 @@ export def --wrapped 'lemonade hook' [--no-think, ...rest]: nothing -> nothing {
 	job kill $id
 }
 
-# bat wrapped add arg to follow file
-@complete external
-export def bat --wrapped [
-  --follow: path # follow file
-  ...rest
-]: oneof<string, nothing> -> string {
-	if ($follow | is-not-empty) { tail -F $follow }
-	| ^bat ...$rest ...(
-	if ($follow | is-not-empty) { [--file-name $follow --paging=never] } else { [] }
-  )
-}
 # clean temp data
 export def clean []: nothing -> nothing {
 	uv cache prune

@@ -8,7 +8,7 @@
 	commitGraph = true
 	; fsmonitor = true
 	untrackedCache = true
-	pager = delta
+    pager = delta --pager='ov -F'
 
 
 [gc]
@@ -90,7 +90,24 @@
 	line-numbers = true
 	features = zebra-dark
 	navigate = true
-	
+	; side-by-side = true
+	; file-style = yellow
+[pager]
+    # overload delta pager for some commands
+    show = delta --pager='ov -F --header 3'
+
+    # We are now overloading some commands via "delta features"
+    # This allows us to use different pager per git command
+    # It allows to maintain a simpler config file and avoid escaping quotes
+    diff = delta --features ov-diff
+    log  = delta --features ov-log
+
+[delta "ov-diff"]
+    pager=ov -F --section-delimiter '^(commit|added:|removed:|renamed:|Δ)' --section-header --pattern '•'
+
+[delta "ov-log"]
+    pager=ov -F --section-delimiter '^commit' --section-header-num 3
+
 [merge]
 	conflictStyle = zdiff3
 	tool = {{ .GIT_TOOL }}
