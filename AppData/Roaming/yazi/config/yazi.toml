@@ -125,6 +125,11 @@ for = "windows"
 run = 'nu --config ~\\.config\\nushell\\config.nu --env-config ~\\.config\\nushell\\env.nu --commands "icacls %s;pause"'
 block = true
 
+[[opener.drop]]
+desc = "Drop File"
+for = "windows"
+run = "windrop %s"
+
 [[opener.bulk-rename]]
 run = "%EDITOR% %s"
 block = true
@@ -301,6 +306,7 @@ use = [
   "open",
   "edit",
   "check-permissions",
+  "drop",
   "reveal",
 ]
 
@@ -310,6 +316,7 @@ use = [
   "edit",
   "add-to-path",
   "check-permissions",
+  "drop",
   "reveal",
 ]
 
