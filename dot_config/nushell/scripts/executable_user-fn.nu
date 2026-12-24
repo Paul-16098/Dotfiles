@@ -1375,6 +1375,7 @@ export def clean []: nothing -> nothing {
         | match $in { 
           _ if $in.code == nu::shell::io::already_in_use => { print $"(ansi green)already used(ansi reset): ($file)" }
           _ if $in.code == nu::shell::io::permission_denied  => { print $"(ansi green)permission denied(ansi reset): ($file)" }
+          _ if $in.code == nu::shell::io::not_found => { print $"(ansi green)not found(ansi reset): ($file)" }
 
           _ => { table --expand | print }
         };false
