@@ -294,8 +294,8 @@ desc = "過濾文件"
 
 [[mgr.keymap]]
 on = ["F", "r"]
-run = "search --via=rga"
-desc = "使用 rga 過濾文件"
+run = "plugin rg"
+desc = "使用 rg 過濾文件"
 
 [[mgr.keymap]]
 on = ["F", "f"]
