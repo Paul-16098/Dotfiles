@@ -353,41 +353,6 @@ export def --wrapped "git log" [
 	| default $"(ansi dark_gray_italic)N/A(ansi reset)" author_email committer_email
 	# highlight subject and add links to PRs and branches for merge commits
 	| update subject { str trim | git-log-subject-highlight $remote_url }
-	| let git_log_res
-
-	# if `--query_git_plugin`, query git plugin for commit body and add to the table, also handle the case when multiple commits are found for the same short commit id (which should not happen) and the case when no commit is found (which also should not happen), show error in both cases
-	# if $query_git_plugin {
-	if false {
-		$git_log_res
-		| upsert body {|row|
-	  # query git --page-size 10 $"SELECT commit_id as commit,title as subject,message as body,author_name,author_email,datetime as committer_date from commits where commit_id like '($row.commit)%' ORDER BY committer_date DESC"
-	  | let res
-	  $res | if ($in | length) > 1 {
-	    error make {
-	      msg: $"Multiple commits found for commit id: ($row.commit)"
-	      label: {
-	        text: here
-	        span: (metadata $in).span
-	      }
-	      help: "This should not happen, please check the git log output and the parsing logic."
-	    }
-	  } else if ($in | length) == 1 {
-	    get 0.body
-	  } else {
-	    error make {
-	      msg: $"Commit not found for commit id: ($row.commit)"
-	      label: {
-	        text: here
-	        span: (metadata $in).span
-	      }
-	      help: "This should not happen, please check the git log output and the parsing logic."
-	    }
-	  }
-	}
-		| move body --after subject
-		# highlight body with the same logic as subject, also add links for PRs and branches in the body if there are any, use the same remote_url for the links
-		| update body { str trim | git-log-subject-highlight $remote_url }
-	} else { $git_log_res }
 }
 
 # get git remote url and convert to https if it's an ssh url, also remove .git suffix
