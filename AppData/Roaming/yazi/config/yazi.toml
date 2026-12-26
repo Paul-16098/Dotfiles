@@ -352,6 +352,10 @@ mime = "{text/x-nushell,application/x-nuon}"
 run = "piper -- def main [path: path] {open --raw $path | nu-highlight | bat -p -n --color always --terminal-width $env.w }"
 
 [[plugin.prepend_previewers]]
+url = "*.dll"
+run = "piper -- def main [path: path] {ilspycmd $path | bat -p -n --color always --terminal-width $env.w  --language 'C#'}"
+
+[[plugin.prepend_previewers]]
 mime = "application/{xml,sql,mbox,javascript,wine-extension-ini,json}"
 run = "bat"
 
