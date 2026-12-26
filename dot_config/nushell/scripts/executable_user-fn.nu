@@ -1132,6 +1132,7 @@ export def 'input ask-yn' [default_choice?: bool]: nothing -> oneof<bool, nothin
 
 # get the last command from the input string
 # WARN: the sigil like `^` and `%` will be removed from the command
+@example "command without sigil" { "random chars|split chars" | ast get-last-command } --result "split chars"
 export def "ast get-last-command" [input?: string]: nothing -> string, string -> string {
 	let command: string = if ($input | is-not-empty) {
 		$input
@@ -1220,6 +1221,7 @@ export def 'vivid preview-all' []: nothing -> table<name: string, preview: strin
 }
 
 # use google undocumented, public-facing endpoint to translate
+@example "translate text from auto-detected language to English" { "Bonjour le monde" | google-translate en } --result "Hello world\n"
 export def google-translate [
   tl: string # Target language code.
   sl: string = "auto" # Source language code (use auto for auto-detection).
