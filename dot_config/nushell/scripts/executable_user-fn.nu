@@ -183,6 +183,60 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 	    carapace _carapace nushell | save --force ($nu.user-autoload-dirs.0 | path join carapace.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
 	  }
 	]
+	[vlc {
+	  const ARTIFACTS_BASE_URL = "https://artifacts.videolan.org/vlc/nightly-win64-llvm/"
+
+	  let tmp_path = (mktemp --dry --suffix .exe)
+	  print $"Downloading VLC nightly build to ($tmp_path)..."
+
+	  let nig_path = http get $ARTIFACTS_BASE_URL | lines | parse r#'<td><a href="{url}">{date}/</a></td>'# | into datetime date --format %Y%m%d-%H%M | sort-by date | last | get url
+
+	  print $"Resolved nightly path: ($nig_path)"
+
+	  const CACHE_PATH = $nu.cache-dir | path join vlc-update-ver
+
+	  if ($CACHE_PATH | path exists) {
+		let cached_ver: string = open $CACHE_PATH | str trim
+		print $"Current installed version: ($cached_ver)"
+		if $cached_ver == $nig_path {
+		  print "VLC is already up to date."
+		  return
+		}
+	  }
+	  print $"New version available: ($nig_path)"
+
+	  let nig_url = $ARTIFACTS_BASE_URL + $nig_path
+	  print $"Resolved nightly URL: ($nig_url)"
+
+	  let ext = if $nu.os-info.name == windows { ".exe" } else { "" }
+
+	  let nig_exe_path = http get $nig_url | lines | parse $'<td><a href="{url}">{name}($ext)</a></td>' | get 0
+	  print $"Resolved nightly executable: ($nig_exe_path | get name)"
+
+	  let nig_exe_url = $nig_url + ($nig_exe_path | get url)
+	  print $"Resolved nightly executable URL: ($nig_exe_url)"
+	  print "Starting download..."
+
+	  let nig_sha_url = $nig_url + SHA512SUM
+
+	  http get $nig_exe_url | save --progress --force $tmp_path
+	  print "Download complete."
+
+	  print $"Resolved nightly executable sha URL: ($nig_sha_url)"
+	  let exp_sha = http get $nig_sha_url | decode utf-8 | lines | where $it ends-with $ext | first | split column --number 2 ' ' sha file | get 0.sha
+
+	  let file_sha = open --raw $tmp_path | into binary | hash sha512
+
+	  if $exp_sha != $file_sha {
+		log critical $"($tmp_path): ($file_sha) not eq ($exp_sha), check ($nig_sha_url) and ($tmp_path) and ($nig_exe_url)"
+	  } else {
+		print "check sha complete."
+	  }
+
+	  start $tmp_path
+
+	  $nig_path | str trim | save --force $CACHE_PATH
+	}]
 	[
 	  yazi
 	  {
