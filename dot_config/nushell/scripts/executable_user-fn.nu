@@ -1391,26 +1391,47 @@ export def clean []: nothing -> nothing {
 
 	print --stderr done
 }
-module help-comple {
-	def "complete help-comple" [token: record]: nothing -> record {
-		$token.text | commandline complete --type command
+module _help {
+	# nu-lint-ignore: unused_helper_functions, positional_to_pipeline
+	def "complete help" [token: record]: nothing -> record {
+		$token.text | commandline complete --detailed
 	}
 
-	# overlay built-in help command to improve the help output, use tldr for extern command
-	# nu-lint-ignore: missing_output_type
-	@complete "complete help-comple"
-	export def help [...rest: string]: nothing -> any {
-		def help-extern [$command: string]: nothing -> string { return (tldr ($command | ast remove-flag --remove-external-smart)) }
+	def help-external [command: string]: nothing -> string { tldr ($command | ast remove-flag --remove-external-smart) }
+	def help-intermal [...rest: string]: nothing -> string {
+		mut o = ""
+		$o += (%help ...$rest)
+		let match_alias = scope aliases | select name expansion | where $rest.0 starts-with $it.name
+		if ($match_alias | length) == 1 {
+			$o += (help ...($match_alias.0.expansion | split row " "))
+		}
+		$o
+	}
 
+	# overlay built-in help command to improve the help output, use tldr for external command
+	@complete "complete help"
+	export def help [...rest: string]: nothing -> string {
 		let command = $rest | str join " "
-		if $command starts-with % { return (%help ...$rest) }
-		if $command starts-with ^ { return (help-extern $command) }
+		mut $o = ""
 
-		try {
-			return (%help ...$rest)
-		} catch {
-			return (help-extern $command)
+		if $command starts-with % {
+			$o += (help-intermal ...$rest)
+		} else if $command starts-with ^ {
+			$o += (help-external $command)
+		} else {
+			try {
+				$o += (help-intermal ...$rest)
+			} catch {
+				return (help-external $command)
+			}
+		}
+
+		if (($o | lines | length) > (term size).rows) and (is-terminal --stdout) {
+			$env.LESS? = ($env.LESS? | default "") + " -R -E -X -F" # nu-lint-ignore: default_empty_masks_missing
+			$o | ^($env.NU_HELP_PAGER? | default $env.PAGER? | default less)
+		} else {
+			$o
 		}
 	}
 }
-export use help-comple help
+export use _help help
