@@ -17,9 +17,9 @@ export def --wrapped whois [
 	if $use_akae_re_api {
 		http get ( # nu-lint-ignore: catch_builtin_error_try
 	  'https://whois.akae.re/api/whois?' + (
-	    {
-	      q: $rest.0
-	    } | url build-query
+		{
+		  q: $rest.0
+		} | url build-query
 	  )
 	)
 	} else if $raw {
@@ -62,11 +62,11 @@ export def --wrapped whois [
 		let grouped = $parsed_pairs
 		| group-by k --prune
 		| update cells {|value|
-	    if (($value | length) == 1) {
-	      $value | get 0.v
-	    } else {
-	      $value | par-each --keep-order { $in.v }
-	    }
+		if (($value | length) == 1) {
+		  $value | get 0.v
+		} else {
+		  $value | par-each --keep-order { $in.v }
+		}
 	  }
 
 		mut status_code_urls: table<"status codes": string, url: string> = []
@@ -90,15 +90,15 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 	[
 	  nushell
 	  {
-	    if (
-	      gh api $"repos/nushell/nushell/compare/(version | get commit_hash)...HEAD" | from json | get files.filename
-	      | any $it ends-with .rs
-	    ) {
-	      print --no-newline (char bel)
-	      print "A new version of NuShell is available, updating."
-	      start ~/.config/nushell/scripts/nu-selfupdate.ps1
-	      exit --abort # nu-lint-ignore: exit_only_in_main
-	    }
+		if (
+		  gh api $"repos/nushell/nushell/compare/(version | get commit_hash)...HEAD" | from json | get files.filename
+		  | any $it ends-with .rs
+		) {
+		  print --no-newline (char bel)
+		  print "A new version of NuShell is available, updating."
+		  start ~/.config/nushell/scripts/nu-selfupdate.ps1
+		  exit --abort # nu-lint-ignore: exit_only_in_main
+		}
 	  }
 	]
 	[
@@ -120,67 +120,67 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 	[
 	  update-kache
 	  {
-	    kache daemon stop
+		kache daemon stop
 
-	    with-env {RUSTC_WRAPPER: '' KACHE_DISABLED: 1} {
-	      cargo install-update kache --git
-	    }
-	    kache daemon start
+		with-env {RUSTC_WRAPPER: '' KACHE_DISABLED: 1} {
+		  cargo install-update kache --git
+		}
+		kache daemon start
 	  }
 	]
 	[
 	  cargo-packages
 	  {
-	    cargo install-update --all --git --filter=!name=nu --filter=!name=kache (
-	      if $env.ZELLIJ? == '0' {
-	        print --stderr "you are inside a zellij session not updata zellij"
-	        "--filter=!name=zellij"
-	      } else { "" }
-	    ) ...(
-	      $in.exclude? | default []
-	      | par-each { $"--filter=!name=($in)" }
-	    ) o+e>| lines | each { print $in } # nu-lint-ignore: each_nothing_to_for_loop
+		cargo install-update --all --git --filter=!name=nu --filter=!name=kache (
+		  if $env.ZELLIJ? == '0' {
+			print --stderr "you are inside a zellij session not updata zellij"
+			"--filter=!name=zellij"
+		  } else { "" }
+		) ...(
+		  $in.exclude? | default []
+		  | par-each { $"--filter=!name=($in)" }
+		) o+e>| lines | each { print $in } # nu-lint-ignore: each_nothing_to_for_loop
 	  }
 	]
 	[
-	  nu-plugins
+	  add-nu-plugins
 	  {
-	    for x in (glob ~/.cargo/bin/nu_*.exe) {
-	      # nu-lint-ignore: redundant_nu_subprocess
-	      if (nu -c $"plugin add ($x)" | complete | get exit_code) != 0 {
-	        print $"(ansi red)Failed to apply: ($x)(ansi reset)"
-	      } else {
-	        print $"(ansi green)done: ($x)(ansi reset)"
-	      }
-	    }
+		for x in (glob ~/.cargo/bin/nu_*.exe) {
+		  # nu-lint-ignore: redundant_nu_subprocess
+		  if (nu -c $"plugin add ($x)" | complete | get exit_code) != 0 {
+			print $"(ansi red)Failed to apply: ($x)(ansi reset)"
+		  } else {
+			print $"(ansi green)done: ($x)(ansi reset)"
+		  }
+		}
 	  }
 	]
 	[
 	  generate-completions
 	  {
-	    mut s = ''
-	    for app in [kache] {
-	      $s += generate completions $app --source all
-	    }
-	    $s | save --force ($nu.user-autoload-dirs.0 | path join generate-completions.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
+		mut s = ''
+		for app in [kache] {
+		  $s += generate completions $app --source all
+		}
+		$s | save --force ($nu.user-autoload-dirs.0 | path join generate-completions.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
 	  }
 	]
 	[
-	  atuin
+	  atuin-key-bindings
 	  {
-	    atuin init --disable-ctrl-r --disable-ai nu | save --force ("~/.local/share/atuin/init.nu" | path expand) # nu-lint-ignore: catch_builtin_error_try
+		atuin init --disable-ctrl-r --disable-ai nu | save --force ("~/.local/share/atuin/init.nu" | path expand) # nu-lint-ignore: catch_builtin_error_try
 	  }
 	]
 	[
-	  starship
+	  starship-init-script
 	  {
-	    starship init nu | save --force ($nu.user-autoload-dirs.0 | path join starship.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
+		starship init nu | save --force ($nu.user-autoload-dirs.0 | path join starship.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
 	  }
 	]
 	[
-	  carapace
+	  carapace-init-script
 	  {
-	    carapace _carapace nushell | save --force ($nu.user-autoload-dirs.0 | path join carapace.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
+		carapace _carapace nushell | save --force ($nu.user-autoload-dirs.0 | path join carapace.nu) # nu-lint-ignore: catch_builtin_error_try, unchecked_cell_path_index
 	  }
 	]
 	[vlc {
@@ -238,52 +238,52 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 	  $nig_path | str trim | save --force $CACHE_PATH
 	}]
 	[
-	  yazi
+	  yazi-plugins
 	  {
-	    let old = ya pkg list | lines | parse "\t{name} ({hash})"
-	    ya pkg upgrade --discard o+e>| ignore
-	    let new = ya pkg list | lines | parse "\t{name} ({hash})"
-	    let diff = $old | difference $new | upsert new_hash {|row| $new | where name == $row.name | first | get hash }
-	    print $"update ($diff | length) pkg:"
-	    print $diff
-	    rm ~/AppData/Roaming/yazi/config/plugins/piper.yazi/main.lua --permanent # nu-lint-ignore: catch_builtin_error_try
-	    chezmoi apply ~/AppData/Roaming/yazi/config/plugins/piper.yazi/main.lua --force
+		let old = ya pkg list | lines | parse "\t{name} ({hash})"
+		ya pkg upgrade --discard o+e>| ignore
+		let new = ya pkg list | lines | parse "\t{name} ({hash})"
+		let diff = $old | difference $new | upsert new_hash {|row| $new | where name == $row.name | first | get hash }
+		print $"update ($diff | length) pkg:"
+		print $diff
+		rm ~/AppData/Roaming/yazi/config/plugins/piper.yazi/main.lua --permanent # nu-lint-ignore: catch_builtin_error_try
+		chezmoi apply ~/AppData/Roaming/yazi/config/plugins/piper.yazi/main.lua --force
 
-	    open ~\AppData\Roaming\yazi\config\plugins\yatline.yazi\main.lua
-	    | tee { rm ~\AppData\Roaming\yazi\config\plugins\yatline.yazi\main.lua --permanent }
-	    | str replace --all spec.is_search spec.is_view # nu-lint-ignore: chained_str_transform
-	    #
-	    | str replace --all summary.total summary.total_tasks
-	    | str replace --all summary.success summary.succeeded_tasks
-	    | str replace --all summary.failed summary.failed_tasks
-	    #
-	    | save ~\AppData\Roaming\yazi\config\plugins\yatline.yazi\main.lua --force
+		open ~\AppData\Roaming\yazi\config\plugins\yatline.yazi\main.lua
+		| tee { rm ~\AppData\Roaming\yazi\config\plugins\yatline.yazi\main.lua --permanent }
+		| str replace --all spec.is_search spec.is_view # nu-lint-ignore: chained_str_transform
+		#
+		| str replace --all summary.total summary.total_tasks
+		| str replace --all summary.success summary.succeeded_tasks
+		| str replace --all summary.failed summary.failed_tasks
+		#
+		| save ~\AppData\Roaming\yazi\config\plugins\yatline.yazi\main.lua --force
 	  }
 	]
 	[neovim { bob update }]
 	[wsl { wsl --update }]
 	[wsl-system { wsl --user root -- pacman -S -y -u --noconfirm }]
 	[git { git update-git-for-windows --yes }]
-	[uv-tools { uv tool upgrade --all }]
+	# [uv-tools { uv tool upgrade --all }]
 	[tldr { tldr --update }]
 	[
 	  'git repo'
 	  {
-	    for p in (
-	      [
-	        ~/tools/
-	        ~/Documents/git/
-	        ~\.config\nushell\scripts
-	        ~\AppData\Local\RimSort\dbs\
-	        `C:\Program Files (x86)\Steam\steamapps\common\Casualties Unknown Demo\CasualtiesUnknown_Data\Lang`
-	      ] | path expand
-	    ) {
-	      cd $p
-	      for gp in (glob **/.git) {
-	        cd ($gp | path dirname | tee { print $in })
-	        try { git pull --no-pause } catch { print $in.rendered }
-	      }
-	    }
+		for p in (
+		  [
+			~/tools/
+			~/Documents/git/
+			~\.config\nushell\scripts
+			~\AppData\Local\RimSort\dbs\
+			`C:\Program Files (x86)\Steam\steamapps\common\Casualties Unknown Demo\CasualtiesUnknown_Data\Lang`
+		  ] | path expand
+		) {
+		  cd $p
+		  for gp in (glob **/.git) {
+			cd ($gp | path dirname | tee { print $in })
+			try { git pull --no-pause } catch { print $in.rendered }
+		  }
+		}
 	  }
 	]
   ]
@@ -791,33 +791,33 @@ export def get-dll [
 	if ($dll_find | length) == 0 {
 	  let loc_dll_path = $exe_file | path dirname | path join $dll_name
 	  if ($loc_dll_path | path exists) {
-	    return {
-	      command: $dll_name
-	      path: $loc_dll_path
-	      type: $"(ansi d)local(ansi reset)"
-	    }
+		return {
+		  command: $dll_name
+		  path: $loc_dll_path
+		  type: $"(ansi d)local(ansi reset)"
+		}
 	  }
 	  {
-	    command: (
-	      {
-	        scheme: https
-	        host: search.brave.com
-	        path: search
-	        params: {
-	          q: $dll_name
-	        }
-	      } | url join | ansi link --text $dll_name
-	    )
-	    type: "not found"
+		command: (
+		  {
+			scheme: https
+			host: search.brave.com
+			path: search
+			params: {
+			  q: $dll_name
+			}
+		  } | url join | ansi link --text $dll_name
+		)
+		type: "not found"
 	  }
 	} else {
 	  $dll_find
 	  | upsert type {|table|
-	    if ($table | get path | str starts-with ($env.WINDIR | path expand)) {
-	      $"(ansi d)external(ansi reset):(ansi grey70)system(ansi reset)"
-	    } else {
-	      $"(ansi d)external(ansi reset):(ansi grey70)user(ansi reset)"
-	    }
+		if ($table | get path | str starts-with ($env.WINDIR | path expand)) {
+		  $"(ansi d)external(ansi reset):(ansi grey70)system(ansi reset)"
+		} else {
+		  $"(ansi d)external(ansi reset):(ansi grey70)user(ansi reset)"
+		}
 	  }
 	}
   }
@@ -884,19 +884,19 @@ export def reload-config []: nothing -> string {
 		'# load vendor autoloads'
 		(
 	  $nu.vendor-autoload-dirs | par-each --keep-order {|dir|
-	    if ($dir | path exists) {
-	      cd $dir # nu-lint-ignore: catch_builtin_error_try
-	      glob *.nu | par-each --keep-order {|path| $"source ($path)" }
-	    }
+		if ($dir | path exists) {
+		  cd $dir # nu-lint-ignore: catch_builtin_error_try
+		  glob *.nu | par-each --keep-order {|path| $"source ($path)" }
+		}
 	  }
 	)
 		'# load user autoloads'
 		(
 	  $nu.user-autoload-dirs | par-each --keep-order {|dir|
-	    if ($dir | path exists) {
-	      cd $dir # nu-lint-ignore: catch_builtin_error_try
-	      glob *.nu | par-each --keep-order {|path| $"source ($path)" }
-	    }
+		if ($dir | path exists) {
+		  cd $dir # nu-lint-ignore: catch_builtin_error_try
+		  glob *.nu | par-each --keep-order {|path| $"source ($path)" }
+		}
 	  }
 	)
 		'cd $_pwd'
@@ -922,42 +922,42 @@ export def "clip copy-image" [
 	let path = $path | path expand
 	if not ($path | path exists) {
 	  error make {
-	    msg: $"File not found: (ansi green)($path)(ansi reset)"
-	    label: {
-	      text: here
-	      span: (metadata $path).span
-	    }
-	    help: "please provide a valid image file path"
+		msg: $"File not found: (ansi green)($path)(ansi reset)"
+		label: {
+		  text: here
+		  span: (metadata $path).span
+		}
+		help: "please provide a valid image file path"
 	  }
 	}
 	if ($path | path type) != file {
 	  error make {
-	    msg: $"Path is not a file: (ansi green)($path)(ansi reset)"
-	    label: {
-	      text: here
-	      span: (metadata $path).span
-	    }
-	    help: "please provide a valid image file path"
+		msg: $"Path is not a file: (ansi green)($path)(ansi reset)"
+		label: {
+		  text: here
+		  span: (metadata $path).span
+		}
+		help: "please provide a valid image file path"
 	  }
 	}
 	if not (ls $path --mime-type | get 0.type | str starts-with image/) {
 	  error make {
-	    msg: $"File is not an image: (ansi green)($path)(ansi reset)"
-	    label: {
-	      text: here
-	      span: (metadata $path).span
-	    }
-	    help: "please provide a valid image file path"
+		msg: $"File is not an image: (ansi green)($path)(ansi reset)"
+		label: {
+		  text: here
+		  span: (metadata $path).span
+		}
+		help: "please provide a valid image file path"
 	  }
 	}
 	if (ls $path --mime-type | get 0.type) == image/gif {
 	  error make {
-	    msg: $"GIF images are not supported: (ansi green)($path)(ansi reset)"
-	    label: {
-	      text: here
-	      span: (metadata $path).span
-	    }
-	    help: "please provide a non-GIF image file path"
+		msg: $"GIF images are not supported: (ansi green)($path)(ansi reset)"
+		label: {
+		  text: here
+		  span: (metadata $path).span
+		}
+		help: "please provide a non-GIF image file path"
 	  }
 	}
 
@@ -970,10 +970,10 @@ export def "clip copy-image" [
 	pwsh -Sta -Command $comm | complete | if ($in.exit_code != 0) {
 	  # nu-lint-ignore: add_label_to_error
 	  error make --unspanned {
-	    msg: $"Failed to copy image to clipboard: (ansi green)($path)(ansi reset)"
-	    inner: [
-	      {msg: $in.stderr}
-	    ]
+		msg: $"Failed to copy image to clipboard: (ansi green)($path)(ansi reset)"
+		inner: [
+		  {msg: $in.stderr}
+		]
 	  }
 	} else {
 	  print --stderr $"Successfully copied image to clipboard: (ansi green)($path)(ansi reset)"
@@ -996,10 +996,10 @@ export def meme [
 			let yazi_id = random int 1_000_000_000..9_999_999_999
 
 			y --chooser-file $chooser_file --client-id ($yazi_id) --watch-events | where kind == cd | each {
-	    if ($in.body.url | path expand) not-starts-with $meme_base_path {
-	      print --stderr $"Invalid meme path: (ansi green)($in.body.url | path expand)(ansi reset), must be under (ansi green)($meme_base_path)(ansi reset)"
-	      meme yazi
-	    }
+		if ($in.body.url | path expand) not-starts-with $meme_base_path {
+		  print --stderr $"Invalid meme path: (ansi green)($in.body.url | path expand)(ansi reset), must be under (ansi green)($meme_base_path)(ansi reset)"
+		  meme yazi
+		}
 	  }
 
 			$meme_path = open $chooser_file | lines # nu-lint-ignore: catch_builtin_error_try
@@ -1136,8 +1136,8 @@ export def what-def [file: path@"nu-complete-ext nu"]: nothing -> record {
 	  let commands_info = scope commands|where decl_id == $IN.decl_id|first
 
 	  $o = $o ++ [
-	    [name description];
-	    [$IN.name $commands_info.description]
+		[name description];
+		[$IN.name $commands_info.description]
 	  ]
 	}
 
@@ -1151,8 +1151,8 @@ export def what-def [file: path@"nu-complete-ext nu"]: nothing -> record {
 	  let aliases_info = scope aliases|where decl_id == $IN.decl_id|first
 
 	  $o = $o ++ [
-	    [name expansion description];
-	    [$IN.name $aliases_info.expansion $aliases_info.description]
+		[name expansion description];
+		[$IN.name $aliases_info.expansion $aliases_info.description]
 	  ]
 	}
 
@@ -1267,7 +1267,7 @@ export def 'vivid preview-all' []: nothing -> table<name: string, preview: strin
 	{
 	  name: $t
 	  preview: (
-	    $preview_data | update name {|t| $"(ansi --escape ($t.color))m($t.name)(ansi reset)" } | reject color | grid --color --icons
+		$preview_data | update name {|t| $"(ansi --escape ($t.color))m($t.name)(ansi reset)" } | reject color | grid --color --icons
 	  )
 	  # preview-data: $preview_data
 	}
@@ -1343,7 +1343,7 @@ export def google-translate [
 # hool llemonade req to view
 export def --wrapped 'lemonade hook' [--no-think, ...rest]: nothing -> nothing {
 	let id = job spawn --auto-kill --description "" { LemonadeServer --port 11435 }
-	mitmproxy ...$rest --mode reverse:http://127.0.0.1:11435@11434 ...(if $no_think { [-s .mitmproxy/mitmproxy-script/src/ai-no-think.py] })
+	mitmproxy ...$rest --mode reverse:http://127.0.0.1:11435@11434 ...(if $no_think { [-s .mitmproxy/mitmproxy-script/src/ai-no-think.py] }) --set stream_large_bodies=1k
 	job kill $id
 }
 
@@ -1368,8 +1368,8 @@ export def clean []: nothing -> nothing {
 	  ++ (glob 'kache-rustc-*.args')
 	  ++ (glob 'my-http-server-test-public-*')
 	  ++ (glob 'trivy-*')
-      ++ (glob 'yazi-build-*-*')
-      ++ (glob carapace-selfupdate_*.zip)
+	  ++ (glob 'yazi-build-*-*')
+	  ++ (glob carapace-selfupdate_*.zip)
 	  ++ (ls | where size == 0b | get name)
   ) | uniq
 
@@ -1377,17 +1377,17 @@ export def clean []: nothing -> nothing {
 	print --stderr $"clean ($total) entry..."
 
 	$entrys | par-each {|file|
-      try { rm --all --recursive --permanent $file;true } catch {
-        get details
-        | match $in { 
-          _ if $in.code == nu::shell::io::already_in_use => { print $"(ansi green)already used(ansi reset): ($file)" }
-          _ if $in.code == nu::shell::io::permission_denied  => { print $"(ansi green)permission denied(ansi reset): ($file)" }
-          _ if $in.code == nu::shell::io::not_found => { print $"(ansi green)not found(ansi reset): ($file)" }
+	  try { rm --all --recursive --permanent $file;true } catch {
+		get details
+		| match $in { 
+		  _ if $in.code == nu::shell::io::already_in_use => { print $"(ansi green)already used(ansi reset): ($file)" }
+		  _ if $in.code == nu::shell::io::permission_denied  => { print $"(ansi green)permission denied(ansi reset): ($file)" }
+		  _ if $in.code == nu::shell::io::not_found => { print $"(ansi green)not found(ansi reset): ($file)" }
 
-          _ => { table --expand | print }
-        };false
-      }
-    } | uniq --count | transpose -dr | default 0 true | default 0 false | print $"(ansi green)($in.true) time ok(ansi reset) and (ansi red)($in.false) time fail(ansi reset)"
+		  _ => { table --expand | print }
+		};false
+	  }
+	} | uniq --count | transpose -dr | default 0 true | default 0 false | print $"(ansi green)($in.true) time ok(ansi reset) and (ansi red)($in.false) time fail(ansi reset)"
 
 	print --stderr done
 }
