@@ -187,7 +187,6 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 	  const ARTIFACTS_BASE_URL = "https://artifacts.videolan.org/vlc/nightly-win64-llvm/"
 
 	  let tmp_path = (mktemp --dry --suffix .exe)
-	  print $"Downloading VLC nightly build to ($tmp_path)..."
 
 	  let nig_path = http get $ARTIFACTS_BASE_URL | lines | parse r#'<td><a href="{url}">{date}/</a></td>'# | into datetime date --format %Y%m%d-%H%M | sort-by date | last | get url
 
@@ -204,6 +203,7 @@ def app-update-job-list []: nothing -> table<name: string, fn: closure> {
 		}
 	  }
 	  print $"New version available: ($nig_path)"
+	  print $"Downloading VLC nightly build to ($tmp_path)..."
 
 	  let nig_url = $ARTIFACTS_BASE_URL + $nig_path
 	  print $"Resolved nightly URL: ($nig_url)"
